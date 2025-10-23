@@ -18,7 +18,7 @@ class PaymentService(
         require(req.cardNumber.isNotBlank()) { "cardNumber is required" }
         require(Luhn.isValid(req.cardNumber)) { "Invalid card number (Luhn failed)" }
 
-        val rec = store.createPending(req.merchantId, req.idempotencyKey)
+        val rec = store.createPending(req)
 
         val acquirerId = routing.route(Luhn.bin(req.cardNumber))
         val acquirer = registry.get(acquirerId)
@@ -26,7 +26,7 @@ class PaymentService(
         val ok = acquirer.authorize(req)
         val status = if (ok) "Approved" else "Denied"
 
-        val saved = store.update(rec.id, status, acquirerId)
-        return PaymentResponse(saved.id, saved.status, saved.acquirer, "Processed")
+        val saved = store.updateStatus(rec.transactionId, status, acquirerId)
+        return PaymentResponse(saved.transactionId, saved.status, saved.acquirer, "Processed")
     }
 }
