@@ -149,10 +149,10 @@ docker run -p 8080:8080 exirom-psp-poc:latest
 
 ## 🔍 Testing the API
 
-###Endpoint
+### Endpoint
 ```POST /api/v1/payments/authorize```
 
-###Request body
+### Request body
 ```json
 {
   "merchantId": "m-001",
@@ -165,7 +165,7 @@ docker run -p 8080:8080 exirom-psp-poc:latest
 }
 ```
 
-###🧪 Example 1 (PowerShell)
+### 🧪 Example 1 (PowerShell)
 ```shell
 Invoke-RestMethod -Method Post `
   -Uri http://localhost:8080/api/v1/payments/authorize `
@@ -174,7 +174,7 @@ Invoke-RestMethod -Method Post `
 
 ```
 
-###🧪 Example 2 (cURL)
+### 🧪 Example 2 (cURL)
 ```shell
 curl -X POST http://localhost:8080/api/v1/payments/authorize \
  -H "Content-Type: application/json" \
@@ -189,7 +189,7 @@ curl -X POST http://localhost:8080/api/v1/payments/authorize \
  }'
 ```
 
-###✅ Expected Responses
+### ✅ Expected Responses
 Card: ```4111111111111111``` → BIN sum even → Acquirer A → last digit odd → ❌ Denied
 ```json
 {
@@ -210,7 +210,7 @@ Card: ```4111111111111112``` → BIN sum even → Acquirer A → last digit even
 }
 ```
 
-###📦 Example Transaction Record
+### 📦 Example Transaction Record
 Example of data held in memory:
 
 ```scss
@@ -226,7 +226,7 @@ TxRecord(
 )
 ```
 
-###🔐 Security Notes (Real-World Perspective)
+### 🔐 Security Notes (Real-World Perspective)
 Although the assignment doesn’t require security, I designed it with scalability and compliance in mind:
 Card storage: No real PANs persisted; only masked versions kept.
 
@@ -236,7 +236,7 @@ Card storage: No real PANs persisted; only masked versions kept.
 - Logging: Correlation IDs; no sensitive data logged.
 ---
 
-##🧩 Future Enhancements
+## 🧩 Future Enhancements
 | Area                   | Description                                            |
 | ---------------------- | ------------------------------------------------------ |
 | **Persistence**        | Replace in-memory store with PostgreSQL + Redis        |
@@ -246,14 +246,14 @@ Card storage: No real PANs persisted; only masked versions kept.
 | **Testing**            | Add integration tests with WebTestClient               |
 ---
 
-##🧭 Key Takeaways
+## 🧭 Key Takeaways
 - Implemented after a technical discussion with Exirom’s CEO.
 - Demonstrates system design thinking, not just coding.
 - Showcases ability to balance simplicity and extensibility.
 - All requirements fully implemented and testable locally.
 ---
 
-##🧰 Useful Commands
+## 🧰 Useful Commands
 | Action               | Command                                  |
 | -------------------- | ---------------------------------------- |
 | Run app              | `./gradlew bootRun`                      |
@@ -263,14 +263,7 @@ Card storage: No real PANs persisted; only masked versions kept.
 | Run Docker container | `docker run -p 8080:8080 exirom-psp-poc` |
 ---
 
-##👨‍💻 Author
-**Kim Aloshyn** \
-Backend Engineer – Java / Kotlin / Spring Boot / Microservices \
-📧 kim.aloshyn.dev@gmail.com \
-📍 Kraków, Poland
----
-
-##🏁 Summary
+## 🏁 Summary
 This project fulfills all parts of the **Exirom Senior Backend Engineer assignment**:
 
 ✅ Functional PSP flow (validation, routing, acquirer decision, storage) \
